@@ -1,5 +1,5 @@
-import { supabase } from "../../../lib/supabase";
-import React, { useEffect } from "react";
+import React from "react";
+import { useDashboardData } from "../context/DashboardDataContext";
 import {
   CalendarDays,
   Download,
@@ -187,15 +187,19 @@ function MetricRow({ icon, label, value, color }) {
 }
 
 export default function MainSection() {
-  useEffect(() => {
-    const testConnection = async () => {
-      const { data, error } = await supabase.from("properties").select("*");
-      console.log(data);
-      console.log(error);
-    };
+  const { properties, owners, leads } = useDashboardData();
 
-    testConnection();
-  }, []);
+  const totalProperties = properties?.length || 0;
+  const availableProperties = properties?.filter((item) => item.status === "متاح").length || 0;
+  const pendingProperties = properties?.filter((item) => item.status === "قيد الانتظار").length || 0;
+  const newLeads = leads?.filter((item) => item.status === "جديد").length || 0;
+
+  const dashboardStats = [
+    { ...stats[0], title: "إجمالي العقارات", value: totalProperties.toLocaleString(), decimal: "", compare: availableProperties + " عقار متاح", subtitle: "كل العقارات داخل النظام", change: "+" },
+    { ...stats[1], title: "قيد الانتظار", value: pendingProperties.toLocaleString(), decimal: "", compare: "بانتظار الموافقة", subtitle: "طلبات إضافة عقار", change: "!" },
+    { ...stats[2], title: "عدد المالكين", value: (owners?.length || 0).toLocaleString(), decimal: "", compare: "مالك داخل النظام", subtitle: "بيانات المالكين", change: "+" },
+    { ...stats[3], title: "Leads الجدد", value: newLeads.toLocaleString(), decimal: "", compare: (leads?.length || 0) + " Lead إجمالي", subtitle: "عملاء مهتمين", change: "+" },
+  ];
 
   return (
     <section
@@ -261,7 +265,7 @@ export default function MainSection() {
           variants={containerVariants}
           className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
         >
-          {stats.map((item, index) => (
+          {dashboardStats.map((item, index) => (
             <StatCard key={index} item={item} index={index} />
           ))}
         </motion.div>

@@ -14,6 +14,7 @@ import DashboardLayout from "../shared/layout/DashboardLayout";
 import PublicLayout from "../shared/layout/PublicLayout";
 import AdminProfilePage from "../features/dashboard/pages/AdminProfilePage";
 import AddPropertyPage from "../features/properties/pages/AddPropertyPage";
+import LeadsPage from "../features/leads/pages/LeadsPage";
 
 export default function AppRoutes() {
   return (
@@ -41,6 +42,7 @@ export default function AppRoutes() {
         <Route path="owners" element={<OwnersPage />} />
         <Route path="property" element={<PropertyPage />} />
         <Route path="messages" element={<MessagesPage />} />
+        <Route path="leads" element={<LeadsPage />} />
         <Route path="profile" element={<AdminProfilePage />} />
       </Route>
     </Routes>

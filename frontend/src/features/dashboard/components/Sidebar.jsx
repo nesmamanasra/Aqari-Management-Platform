@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   Building2,
   MessageSquare,
+  UserPlus,
   CreditCard,
   BarChart3,
   Wrench,
@@ -24,6 +25,7 @@ const menuSections = [
       { label: "نظرة عامة", icon: LayoutDashboard, path: "/dashboard" },
       { label: "العقارات", icon: Building2, path: "/dashboard/property" },
       { label: "إدارة المالكين", icon: Users, path: "/dashboard/owners" },
+      { label: "Leads العملاء", icon: UserPlus, path: "/dashboard/leads" },
       {
         label: "الرسائل",
         icon: MessageSquare,
