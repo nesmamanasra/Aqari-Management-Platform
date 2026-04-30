@@ -14,6 +14,7 @@ import {
   Video,
 } from "lucide-react";
 import { useDashboardData } from "../../dashboard/context/DashboardDataContext";
+import AqariAiAgent from "../../ai/components/AqariAiAgent";
 
 const filters = [
   { label: "الكل", value: "الكل" },
@@ -524,6 +525,7 @@ export default function MainAqariStore() {
           عقار
         </p>
       </div>
+      <AqariAiAgent />
     </section>
   );
 }

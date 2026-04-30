@@ -12,6 +12,8 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { supabase } from "../../../lib/supabase";
+import LeadCaptureForm from "../../leads/components/LeadCaptureForm";
+import { buildPropertyWhatsAppMessage, openWhatsAppMessage } from "../../../shared/utils/whatsapp";
 
 function getCurrencyLabel(currency) {
   const map = {
@@ -63,20 +65,7 @@ export default function ShowProperty() {
   };
 
   const handleWhatsApp = () => {
-    const phone = "972597851386";
-
-    const message = `مرحباً 👋
-أرغب بالاستفسار عن العقار التالي:
-
-📌 ${property?.title || ""}
-🏠 ${property?.property_type || ""}
-📍 ${property?.city || ""}
-💰 ${formatPrice(property?.price, property?.currency)}
-
-أرجو تزويدي بمزيد من التفاصيل.`;
-
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank");
+    openWhatsAppMessage(buildPropertyWhatsAppMessage(property));
   };
 
   if (loading) {
@@ -453,6 +442,14 @@ export default function ShowProperty() {
                   لذلك يفضل التواصل المباشر للحصول على أحدث المعلومات.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-5 rounded-[24px] bg-white p-5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] ring-1 ring-gray-100 sm:p-6">
+              <div className="mb-4">
+                <h3 className="text-lg font-bold text-[#1F3C88]">اترك بياناتك لهذا العقار</h3>
+                <p className="mt-1 text-[13px] leading-6 text-gray-500">سيتم حفظ الطلب داخل Lead System ليتابع معك فريق عقاري.</p>
+              </div>
+              <LeadCaptureForm property={property} source="property-details" />
             </div>
           </div>
         </div>
